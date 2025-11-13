@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login estilo Google</title>
+<link rel="stylesheet" href="css/google.css">
+</head>
+<body>
+
+  <div class="retangulo">
+    <div class="topo">
+      <img src="https://www.google.com/favicon.ico" alt="Google Logo">
+      <span>Fazer Login com o Google</span>
+    </div>
+
+    <div class="conteudo">
+      <div class="texto">
+        <h2 id="titulo">Fazer login</h2>
+        <p>Prosseguir para <span style="color:#8ab4f8;">keycloak</span></p>
+      </div>
+
+      <div class="formulario">
+        <input type="email" id="email" placeholder="E-mail ou telefone" required>
+        <input type="password" id="senha" placeholder="Digite sua senha" style="display: none;" required>
+        <a href="#" class="esqueci" id="esqueci">Esqueceu seu e-mail?</a>
+
+        <div class="botoes">
+          <button class="criar" id="criar">Criar conta</button>
+          <button class="avancar" id="botaoAvancar">Avançar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const avancar = document.getElementById("botaoAvancar");
+    const emailInput = document.getElementById("email");
+    const senhaInput = document.getElementById("senha");
+    const titulo = document.getElementById("titulo");
+    const esqueci = document.getElementById("esqueci");
+    const criar = document.getElementById("criar");
+
+    avancar.addEventListener("click", () => {
+      // se o campo de senha ainda não está visível, mostrar a segunda etapa
+      if (senhaInput.style.display === "none") {
+        if (emailInput.value.trim() === "") {
+          alert("Por favor, insira seu e-mail ou telefone.");
+          return;
+        }
+
+        emailInput.style.display = "none";
+        senhaInput.style.display = "block";
+        esqueci.textContent = "Esqueceu sua senha?";
+        titulo.textContent = "Bem-vindo";
+        avancar.textContent = "Entrar";
+        criar.textContent = "Esqueceu o e-mail?";
+      } else {
+        alert("Login realizado com sucesso!");
+      }
+    });
+  </script>
+
+</body>
+</html>

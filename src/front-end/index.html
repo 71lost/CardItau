@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <title> Entrar em Centauro</title>
+  </head>
+  <body>
+ <nav class="navbar navbar-dark cabecalho">
+  <div class="container-fluid d-flex justify-content-between align-items-center w-100">
+    <!-- 🔹 Logo à esquerda -->
+    <a class="navbar-brand" href="#">
+      <img src="img/centauro.png" alt="Logo esquerda" width="180" height="40">
+    </a>
+
+    <!-- 🔹 Logo à direita -->
+    <a href="#">
+      <img src="img/seguro.png" alt="Logo direita" width="170" height="25">
+    </a>
+  </div>
+</nav>
+
+
+  <main class="login-container">
+  <h2 class="login-title">Que bom ter você aqui!</h2>
+  <p class="login-subtitle">Entre e aproveite o melhor da Centauro.</p>
+
+  <form id="loginForm" class="login-form">
+    <div class="form-group">
+      <label for="email">Informe CPF, CNPJ ou E-mail</label>
+      <input type="text" id="email" placeholder="CPF, CNPJ ou E-mail" required />
+    </div>
+
+    <div class="form-group">
+      <label for="password">Informe sua senha</label>
+      <input type="password" id="password" placeholder="Senha" required />
+    </div>
+
+    <div class="form-options">
+      <a href="https://login.gruposbf.com.br/auth/realms/centauro/login-actions/authenticate?client_id=centauro-web&tab_id=T0ZTYMeqCJE&client_data=eyJydSI6Imh0dHBzOi8vd3d3LmNlbnRhdXJvLmNvbS5ici9hdXRoL2FwaS9hdXRoL2NhbGxiYWNrL2tleWNsb2FrIiwicnQiOiJjb2RlIiwic3QiOiJoeEJpSURMTTlkT3JaUXRwWUFKUGxocEluVWduUVk0RFAwWThEaWRwUFhZIn0" class="forgot-password">Esqueci minha senha</a>
+    </div>
+
+    <div class="form-buttons">
+      <button type="submit" class="btn-vermelho">Entrar</button>
+      <button type="button" class="btn-borda-vermelha">Criar Conta Centauro</button>
+    </div>
+
+    <div class="divider">
+      <hr />
+      <span>ou</span>
+      <hr />
+    </div>
+
+    <div class="social-login">
+      <a href="google.html" class="btn-social google">
+        <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google logo" />
+        Entrar com Google
+      </a>
+
+      <a href="https://appleid.apple.com/auth/authorize?response_mode=form_post&scope=name+email+openid&state=zmKRlvL3ronuHq_c64WyN_MiPUCckzWdO1y-pFM1eis.xWjbXncM72I.rMyatUrCTQyODjIfG7h-YA.eyJydSI6Imh0dHBzOi8vd3d3LmNlbnRhdXJvLmNvbS5ici9hdXRoL2FwaS9hdXRoL2NhbGxiYWNrL2tleWNsb2FrIiwicnQiOiJjb2RlIiwic3QiOiJtOHFMbVV0RTR3ekg2QldDZkxFb2xwaE1qZmMta1hVbVVkc2VZZG5uSUVNIn0&response_type=code&client_id=br.com.sbf.Centauro.keycloak&redirect_uri=https%3A%2F%2Flogin.gruposbf.com.br%2Fauth%2Frealms%2Fcentauro%2Fbroker%2Fapple%2Fendpoint&nonce=YRqfK7fs4ZaqVg6v6YmiiQ" class="btn-social apple">
+        <img src="https://www.svgrepo.com/show/303128/apple-logo.svg" alt="Apple logo" />
+        Entrar com Apple
+      </a>
+    </div>
+
+
+    <div class="help-link">
+      <a href="#">Preciso de ajuda</a>
+    </div>
+
+  </form>
+</main>
+
+<script>
+  document.getElementById('loginForm').addEventListener('submit', function (e) {
+    e.preventDefault(); // evita o reload da página
+
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value.trim();
+
+    // Corpo da requisição
+    const payload = {
+      email: email,
+      password: password
+    };
+
+    // Envio para a API
+    fetch('/log', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    })
+    .then(response => {
+      if (!response.ok) {
+        throw new Error('Erro ao autenticar');
+      }
+      return response.json();
+    })
+    .then(data => {
+      console.log('Login bem-sucedido:', data);
+
+      // Exemplo: salvar token (se necessário)
+      // localStorage.setItem('token', data.token);
+
+      // Redirecionar para a página principal ou dashboard
+      window.location.href = 'https://www.centauro.com.br/'; // ou qualquer rota desejada
+    })
+    .catch(error => {
+      console.error('Erro:', error);
+      alert('Usuário ou senha inválidos');
+    });
+  });
+    </script>
+
+  
+    <!-- Optional JavaScript; choose one of the two! -->
+
+    <!-- Option 1: Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+    <!-- Option 2: Separate Popper and Bootstrap JS -->
+    <!--
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>
+    -->
+  </body>
+</html>
