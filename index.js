@@ -2,7 +2,7 @@ const express = require('express');
 const dotenv = require('dotenv');
 const cors = require('cors');
 const mongoose = require('mongoose');
-const routes = require('./routes/index');
+const routes = require('./src/routes');
 const path = require('path');
 
 dotenv.config();
@@ -10,7 +10,7 @@ dotenv.config();
 const app =  express();
 app.use(cors());
 app.use(express.json());
-app.use(express.static(path.join(__dirname, 'front-end')));
+app.use(express.static(path.join(__dirname, 'src', 'front-end')));
 app.use(routes);
 
 

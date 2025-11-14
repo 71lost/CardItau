@@ -40,18 +40,21 @@ routes.get('/log:log_id', LogController.listLogId);
 /*
 */
 
-// Rota protegida para usuários autenticados
-routes.get('/login', (req, res) => {
- res.sendFile(path.join(__dirname, '..', 'front-end', 'login.html'));
-});
 
+// Rota principal
 routes.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, '..', 'front-end', 'index.html'));
 });
 
-// Rota protegida apenas para admin
-routes.get('/admin', autenticarToken, somenteAdmin, (req, res) => {
-   res.sendFile(path.join(__dirname, '..', 'front-end', 'admin.html'));
+// Rota de login
+routes.get('/login', (req, res) => {
+  res.sendFile(path.join(__dirname, '..', 'front-end', 'login.html'));
 });
+
+// Rota admin
+routes.get('/admin', autenticarToken, somenteAdmin, (req, res) => {
+  res.sendFile(path.join(__dirname, '..', 'front-end', 'admin.html'));
+});
+
 
 module.exports = routes;

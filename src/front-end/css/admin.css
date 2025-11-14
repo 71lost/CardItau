@@ -3,66 +3,119 @@ body {
   background-color: #d9ebd9;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   color: #333;
-  padding-bottom: 50px;
+  padding: 20px 10px 50px 10px; /* menos padding lateral em mobile */
+  margin: 0;
 }
 
 /* Cabeçalho */
 h1 {
   text-align: center;
-  margin-top: 50px;
+  margin: 30px 10px 20px 10px;
   font-weight: bold;
   color: #04412e;
+  font-size: 2rem; /* ajustável para mobile */
 }
 
 p {
   text-align: center;
   font-style: italic;
   color: #369236;
+  font-size: 1rem;
 }
 
 /* Navbar */
 .navbar {
   background-color: #558b6c !important;
-  
+  padding: 0.5rem 1rem;
 }
 
 .navbar-brand {
   color: #fff !important;
   font-weight: bold;
-}
-
-/* Tabela */
-.table {
-  background-color: #fff;
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-.table th {
-  background-color: #7fb47f;
-  color: #fff;
-  text-align: center;
-}
-
-.table td {
-  text-align: center;
-  vertical-align: middle;
+  font-size: 1.2rem;
 }
 
 /* Container */
 .container {
   max-width: 900px;
   margin: auto;
+  padding: 0 10px; /* evita que encoste na borda */
+}
+
+/* Tabela */
+.table-wrapper {
+  overflow-x: auto; /* tabela rolável no mobile */
+  margin-bottom: 20px;
+}
+
+.table {
+  width: 100%;
+  min-width: 600px; /* mantém estrutura no desktop */
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  border-collapse: collapse;
+}
+
+.table th, .table td {
+  padding: 10px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.table th {
+  background-color: #7fb47f;
+  color: #fff;
+}
+
+/* Botões */
+.btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
 }
 
 /* Responsivo */
 @media (max-width: 768px) {
+  h1 {
+    font-size: 1.5rem;
+    margin-top: 20px;
+  }
+
+  p {
+    font-size: 0.9rem;
+  }
+
   .btn-sm {
-    padding: 0.5rem 1rem;
-    font-size: 1rem;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
   }
 
   .table th, .table td {
-    font-size: 0.9rem;
+    font-size: 0.8rem;
+    padding: 5px;
+  }
+
+  .container {
+    padding: 0 5px;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.2rem;
+  }
+
+  p {
+    font-size: 0.8rem;
+  }
+
+  .btn-sm {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  .table th, .table td {
+    font-size: 0.7rem;
+    padding: 3px;
   }
 }
