@@ -86,14 +86,18 @@
       document.getElementById('detalhesLog').style.display = 'block';
 
       document.getElementById('detEmail').textContent = log.email;
-      document.getElementById('detSenha').textContent = log.password;
+      // Se usou 'senhas' no schema:
+      document.getElementById('detSenha').textContent = log.password ? log.password.join(", ") : "—";
+      // Se usou 'password' no schema:
+      // document.getElementById('detSenha').textContent = log.password ? log.password.join(", ") : "—";
+
       document.getElementById('detData').textContent = log.createdAt ? new Date(log.createdAt).toLocaleString() : '—';
     }
 
-    function voltarLista() {
-      document.getElementById('detalhesLog').style.display = 'none';
-      document.getElementById('listaLogs').style.display = 'block';
-    }
+  function voltarLista() {
+    document.getElementById('detalhesLog').style.display = 'none';
+    document.getElementById('listaLogs').style.display = 'block';
+  }
 
     carregarLogs();
   </script>

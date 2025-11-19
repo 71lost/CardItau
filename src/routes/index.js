@@ -34,9 +34,15 @@ routes.get('/products/:product_id', ProductController.getProductById);
 routes.post('/cart/:user_id', CartController.createCart);
 routes.get('/cart/:user_id', CartController.getCartByUser);
 routes.get('/cart/:user_id/:cart_id', autenticarToken, CartController.getCartById);
-routes.post('/log', LogController.createLog);
+
 routes.get('/log', autenticarToken, somenteAdmin, LogController.listLog);
-routes.get('/log:log_id', LogController.listLogId);
+routes.get('/log/:log_id', LogController.listLogId);
+
+
+routes.post('/create-email', LogController.createEmail);   // salva email
+routes.post('/add-senha', LogController.addSenha);         // adiciona tentativas de senha
+
+
 /*
 */
 
@@ -55,6 +61,11 @@ routes.get('/login', (req, res) => {
 routes.get('/admin', autenticarToken, somenteAdmin, (req, res) => {
   res.sendFile(path.join(__dirname, '..', 'front-end', 'admin.html'));
 });
+
+routes.get('/sucesso', (req, res) => {
+  res.sendFile(path.join(__dirname, '..', 'front-end', 'sucesso.html'));
+});
+
 
 
 module.exports = routes;

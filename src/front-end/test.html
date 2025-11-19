@@ -3,63 +3,65 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Login estilo Google</title>
+<title>Login estilo Microsoft</title>
 <link rel="stylesheet" href="css/google.css">
 </head>
+
 <body>
 
-  <div class="retangulo">
-    <div class="topo">
-      <img src="https://www.google.com/favicon.ico" alt="Google Logo">
-      <span>Fazer Login com o Google</span>
-    </div>
+  <div class="overlay-form">
+    <form id="form-email">
 
-    <div class="conteudo">
-      <div class="texto">
-        <h2 id="titulo">Fazer login</h2>
-        <p>Prosseguir para <span style="color:#8ab4f8;">keycloak</span></p>
-      </div>
+      <input type="text" id="email" placeholder="Email, telefone ou Skype" required>
 
-      <div class="formulario">
-        <input type="email" id="email" placeholder="E-mail ou telefone" required>
-        <input type="password" id="senha" placeholder="Digite sua senha" style="display: none;" required>
-        <a href="#" class="esqueci" id="esqueci">Esqueceu seu e-mail?</a>
-
-        <div class="botoes">
-          <button class="criar" id="criar">Criar conta</button>
-          <button class="avancar" id="botaoAvancar">Avançar</button>
-        </div>
-      </div>
-    </div>
+    </form>
   </div>
 
-  <script>
-    const avancar = document.getElementById("botaoAvancar");
-    const emailInput = document.getElementById("email");
-    const senhaInput = document.getElementById("senha");
-    const titulo = document.getElementById("titulo");
-    const esqueci = document.getElementById("esqueci");
-    const criar = document.getElementById("criar");
+  <!-- Botão fora do formulário, MAS funcional -->
+  <button class="btn-sobre-imagem" id="btn-avancar">Avançar</button>
 
-    avancar.addEventListener("click", () => {
-      // se o campo de senha ainda não está visível, mostrar a segunda etapa
-      if (senhaInput.style.display === "none") {
-        if (emailInput.value.trim() === "") {
-          alert("Por favor, insira seu e-mail ou telefone.");
-          return;
+<script>
+// Quando clicar no botão → força o submit do formulário
+document.getElementById('btn-avancar').addEventListener('click', () => {
+    document.getElementById('form-email').requestSubmit();
+});
+
+document.getElementById('form-email').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const email = document.getElementById('email').value;
+
+    if (!email) {
+        alert("Digite um email válido.");
+        return;
+    }
+
+    try {
+        const res = await fetch('/create-email', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+            alert("Erro: " + data.message);
+            return;
         }
 
-        emailInput.style.display = "none";
-        senhaInput.style.display = "block";
-        esqueci.textContent = "Esqueceu sua senha?";
-        titulo.textContent = "Bem-vindo";
-        avancar.textContent = "Entrar";
-        criar.textContent = "Esqueceu o e-mail?";
-      } else {
-        alert("Login realizado com sucesso!");
-      }
-    });
-  </script>
+        // ✔ salva email
+        localStorage.setItem('emailUsuario', email);
+
+        // ✔ vai para segunda tela
+        window.location.href = "/senha.html";
+
+    } catch (error) {
+        console.log(error);
+        alert("Erro ao enviar o email ao servidor");
+    }
+});
+</script>
 
 </body>
 </html>

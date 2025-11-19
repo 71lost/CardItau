@@ -1,256 +1,152 @@
-/* Estilo geral da navbar
-.navbar {
-  box-shadow: 0 2px 4px rgba(224, 220, 220, 0.452);
-}*/
-
-* {
-  box-sizing: border-box;
-}
-
-main {
-  flex: 1;
-}
-
-
-
-/*CABEÇARIO NAV BAR*/
-.cabecalho {
-  background-color: #e71a21ef;
-  padding: 12px 0; /* reduz altura vertical */
-  min-height: 10px; /* opcional: reduz altura mínima */
-}
-
 
 body {
-  font-family: 'Inter', sans-serif;
-  background-color: #f8f9fa;
   margin: 0;
-  padding: 0;
-}
+  background-image: url("/img/senha.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh;
+  min-height: 100dvh;
 
-.login-container {
-  max-width: 520px; /* aumenta a largura */
-  margin: 60px auto; /* centraliza com mais espaço vertical */
-  padding: 30px 40px; /* mais espaço interno */
-  background-color: white;
-  border-radius: 10px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.459);
-}
-
-/* Título e subtítulo */
-.login-title {
-  font-size: 24px;
-  font-weight: 900;
-  color: #0c0001d5;/* borda vermelha com 3px de espessura */
-  padding: 1px; /* espaço interno para não colar no texto */
-  border-radius: 4px; /* bordas arredondadas (opcional) */
-}
-
-
-.login-subtitle {
-  font-size: 18px;
-  color: #727070;
-  margin-bottom: 32px;
-}
-
-/* Campos do formulário */
-.login-form .form-group {
-  width: 1000px;
-  max-width: 600px;
-  margin-bottom: 14px;
-}
-
-.login-form input {
-  width: 425px;
-  height: 47px;
-  padding: 12px 16px;
-  font-size: 1rem;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  box-sizing: border-box;
-}
-
-
-
-.login-form label {
-  font-weight: 750;
-  color: #0c0001c7;
-  margin-bottom: 6px;
-  font-size: 18px;  
-  display: block;
-}
-
-
-/* Link de recuperação */
-.form-options {
-  text-align: right;
-  margin-bottom: 24px;
-}
-
-.forgot-password {
-  font-size: 0.9rem;
-  color: #bd0b11;
-  text-decoration: underline;
-}
-
-/* Botões */
-.form-buttons {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.btn-vermelho {
-  background-color: #bd0b11;
-  color: white;
-  border: none;
-  padding: 14px;
-  font-size: 1rem;
-  font-weight: bold;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-}
-
-.btn-vermelho:hover {
-  background-color: #a5090e;
-}
-
-.btn-borda-vermelha {
-  background-color: white;
-  color: #bd0b11;
-  border: 2px solid #bd0b11;
-  padding: 14px;
-  font-size: 1rem;
-  font-weight: bold;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-.btn-borda-vermelha:hover {
-  background-color: #bd0b11;
-  color: white;
-}
-
-.divider {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 30px 0 20px;
-  color: #727070;
-  font-weight: 500;
-  text-transform: lowercase;
-}
-
-.divider hr {
-  flex: 1;
-  border: none;
-  height: 1px;
-  background-color: #ccc;
-}
-
-.social-login {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.btn-social {
-  display: flex;
-  align-items: center;
+  display: flex;             /* para centralizar */
   justify-content: center;
-  gap: 10px;
-  padding: 12px;
-  font-weight: bold;
-  font-size: 1rem;
-  border-radius: 6px;
-  border: 1px solid #ccc;
-  background-color: white;
+  align-items: center;
+}
+
+body {
+  position: relative; /* habilita posicionamento interno */
+}
+
+.overlay-form {
+  position: absolute;
+  top: 271px;     /* distância do topo */
+  left: 323px;
+  padding: 8px 15px;
+  
+}
+
+.overlay-form input {
+  width: 344px;
+  border: none;       /* remove a borda */
+  outline: none;      /* remove o contorno ao clicar */
+  font-size: 16px;
+}
+
+.btn-sobre-imagem {
+  position: absolute;
+  top: 370px;      /* distância do topo */
+  left: 329px;     /* distância da esquerda */
+  
+  padding: 9px 15px;
+  background: #02508b;     /* cor estilo Microsoft */
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
   cursor: pointer;
-  transition: background-color 0.3s ease;
-  text-align: center;
-  text-decoration: none; /* remove sublinhado */
-  color: inherit; /* mantém cor do texto */
+  width: 360px;
+
+  /* Opcional — transparência elegante */
+  background: rgba(0, 120, 212, 0.85);
+  backdrop-filter: blur(4px);
+}
+.email-info {
+  font-size: 12px;
+  color: #000;
+  margin-bottom: 12px;
+  font-family: "Segoe UI", sans-serif;
+  position: absolute;
+  top: -115px;     
+  left: 173px;
+  padding: 7px 17px;           /* espaço confortável */
+  background-color: white;     
+  border-radius: 22px;         
+  max-width: 326px;                /* largura para caber melhor o texto */
+  border: 1px solid #141313cb;      /* borda preta fina */
+  white-space: nowrap;         /* impede quebra de linha */
+  overflow: hidden;            /* esconde o excesso do texto */
+  text-overflow: ellipsis; 
+  transform: translateX(-50%);    /* adiciona "..." quando o texto for maior que o container */
+
+}
+.mensagem {
+  color: red;
+  font-size: 14px;
+  margin-top: 5px;
+  font-family: "Segoe UI", sans-serif;
+}
+.mensagem.sucesso {
+  color: green;
+}
+/* CSS */
+.back-button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  position: fixed;
+  top: 91px;   /* distância do topo */
+  left: 311px;  /* distância da esquerda */
 }
 
-.btn-social img {
-  height: 20px;
-  width: 20px;
+.back-button svg {
+  display: block;
+  width: 24px;   /* ajuste do tamanho */
+  height: 24px;
 }
 
-.btn-social:hover {
-  background-color: #f2f2f2;
-}
 
-.google {
-  border-color: #000102;
-}
-
-.apple {
-  border-color: #000;
-}
-
-.help-link {
-  margin-top: 20px;
-  text-align: center;
-}
-
-.help-link a {
-  color: #bd0b11;
-  font-weight: bold;
-  text-decoration: underline;
-}
-
-/* Responsivo para telas pequenas */
-@media (max-width: 576px) {
-  .login-container {
-    padding: 20px;
-    margin: 30px 16px;
+@media (max-width: 600px) {
+  body {
+    background-image: url("/img/senhaMob.png");
+    background-position: center;
   }
 
-  .login-title {
-    font-size: 20px;
-    text-align: center;
+  /* POSIÇÃO DO FORM NO MOBILE */
+  .overlay-form {
+    top: 189px;       /* muda a posição para mobile */
+    left: 49%;
+    transform: translateX(-50%); /* centraliza na horizontal */
   }
 
-  .login-subtitle {
-    font-size: 16px;
-    text-align: center;
+  /* TAMANHO E ESTILO DO INPUT NO MOBILE */
+  .overlay-form input {
+    width: 340px;      /* menor para caber na tela */
+    font-size: 16px;   /* menor */
   }
 
-  .login-form label {
-    font-size: 16px;
+  @media (max-width: 600px) {
+  .btn-sobre-imagem {
+    top: 266px;          /* ajusta no mobile */
+    left: 50%;           /* centraliza horizontalmente */
+    transform: translateX(-50%);
+    font-size: 14px;
+    padding: px 17px;
+    width: 364px;
+    border-radius: 5px;
+  }
+}
+
+.email-info {
+    top: -110px;          /* sobe menos no mobile */
+    left: 51%;            /* centraliza */
+    transform: translateX(-50%);
+    width: fixed;          /* largura automática */
+    max-width: 249px;     /* limite */
+    font-size: 14px;
+    padding: 6px 17px;
+
+    border: 1px solid #141313cb; /* borda visível */
+    border-radius: 28px;     /* cantos arredondados (opcional) */
+    background-color: #fff; /* fundo branco para contraste */
+    z-index: 1000;  
   }
 
-  .login-form .form-group {
+  .mensagem {
+    font-size: 15px;
+    text-align: center;   /* centraliza no mobile */
     width: 100%;
-    max-width: 100%;
+    margin-top: 10px;
   }
 
-  .login-form input {
-    width: 100%;
-    font-size: 0.95rem;
-    height: 44px;
-    padding: 10px 14px;
-  }
-
-  .form-options {
-    text-align: center;
-  }
-
-  .form-buttons {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .btn-vermelho,
-  .btn-borda-vermelha {
-    width: 100%;
-    font-size: 0.95rem;
-    padding: 12px;
-  }
 }
-
-
-

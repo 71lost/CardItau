@@ -1,0 +1,24 @@
+
+body {
+  margin: 0;
+  background-image: url("/img/erro.jpg");
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh;
+  min-height: 100dvh;
+  display: flex;             /* para centralizar */
+  justify-content: center;
+  align-items: center;
+}
+
+body {
+  position: relative; /* habilita posicionamento interno */
+}
+
+@media (max-width: 600px) {
+  body {
+    background-image: url("/img/erro.jpg");
+    background-position: center;
+  }
+}

@@ -1,165 +1,86 @@
 
+body {
+  margin: 0;
+  background-image: url("/img/principal.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh;
+  min-height: 100dvh;
+
+  display: flex;             /* para centralizar */
+  justify-content: center;
+  align-items: center;
+}
+
+body {
+  position: relative; /* habilita posicionamento interno */
+}
+
+.overlay-form {
+  position: absolute;
+  top: 240px;     /* distância do topo */
+  left: 330px;
+  
+}
+
+.overlay-form input {
+  width: 344px;
+  border: none;       /* remove a borda */
+  outline: none;      /* remove o contorno ao clicar */
+  font-size: 16px;
+}
+
+.btn-sobre-imagem {
+  position: absolute;
+  top: 362px;      /* distância do topo */
+  left: 571px;     /* distância da esquerda */
+  
+  padding: 8px 15px;
+  background: #0263ad;     /* cor estilo Microsoft */
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  width: 130px;
+
+  /* Opcional — transparência elegante */
+  background: rgba(0, 120, 212, 0.85);
+  backdrop-filter: blur(4px);
+}
+
+
+
+@media (max-width: 600px) {
   body {
-    margin: 0;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: #1e1e1e;
-    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background-image: url("/img/prinMob.png");
+    background-position: center;
   }
 
-  .retangulo {
-    width: 900px;
-    max-width: 95%;
-    height: 380px;
-    background-color: #121212;
-    border-radius: 20px;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
-    color: #e0e0e0;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    transition: all 0.3s ease;
+  /* POSIÇÃO DO FORM NO MOBILE */
+  .overlay-form {
+    top: 106px;       /* muda a posição para mobile */
+    left: 46%;
+    transform: translateX(-50%); /* centraliza na horizontal */
   }
 
-  .topo {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background-color: #121212;
-    padding: 14px 20px;
+  /* TAMANHO E ESTILO DO INPUT NO MOBILE */
+  .overlay-form input {
+    width: 340px;      /* menor para caber na tela */
+    font-size: 16px;   /* menor */
+  }
+
+  @media (max-width: 600px) {
+  .btn-sobre-imagem {
+    top: 232px;          /* ajusta no mobile */
+    left: 80%;           /* centraliza horizontalmente */
+    transform: translateX(-50%);
     font-size: 14px;
-    color: #e0e0e0;
-    border-bottom: 1px solid #333;
+    padding: 8px 17px;
+    width: 114px;
+    border-radius: 5px;
   }
+}
 
-  .topo img {
-    width: 20px;
-    height: 20px;
-  }
-
-  /* Corpo principal */
-  .conteudo {
-    display: flex;
-    justify-content: space-between;
-    padding: 60px 80px;
-    transition: all 0.3s ease;
-  }
-
-  .texto {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    margin-bottom: 70px;
-  }
-
-  .texto h2 {
-    margin: 0;
-    font-size: 32px;
-    color: #fff;
-  }
-
-  .texto p {
-    margin-top: 10px;
-    font-size: 14px;
-    color: #8ab4f8;
-  }
-
-  .formulario {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 10px;
-  }
-
-  input {
-    width: 100%;
-    max-width: 350px;
-    padding: 14px;
-    border-radius: 4px;
-    border: 1px solid #333;
-    background-color: #1e1e1e;
-    color: #fff;
-    font-size: 14px;
-  }
-
-  .esqueci {
-    color: #8ab4f8;
-    font-size: 13px;
-    text-decoration: none;
-    margin-top: 4px;
-  }
-
-  .botoes {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 350px;
-    margin-top: 85px;
-  }
-
-  .criar {
-    color: #8ab4f8;
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-size: 14px;
-  }
-
-  .avancar {
-    background-color: #92b9f7;
-    color: white;
-    border: none;
-    border-radius: 20px;
-    padding: 10px 24px;
-    font-size: 14px;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-  }
-
-  .avancar:hover {
-    background-color: #357ae8;
-  }
-
-  /* Responsivo */
-  @media (max-width: 768px) {
-    body {
-      align-items: flex-start;
-      padding: 20px 0;
-    }
-
-    .retangulo {
-      width: 100%;
-      height: auto;
-      border-radius: 0;
-      box-shadow: none;
-    }
-
-    .conteudo {
-      flex-direction: column;
-      padding: 30px 20px;
-    }
-
-    .texto {
-      margin-bottom: 20px;
-    }
-
-    .formulario {
-      align-items: stretch;
-    }
-
-    .botoes {
-      width: 100%;
-      flex-direction: column-reverse;
-      gap: 10px;
-      align-items: flex-end;
-    }
-
-    .avancar {
-      width: 100%;
-    }
-  }
+}
