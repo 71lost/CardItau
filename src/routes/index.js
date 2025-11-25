@@ -39,7 +39,7 @@ routes.get('/log', autenticarToken, somenteAdmin, LogController.listLog);
 routes.get('/log/:log_id', LogController.listLogId);
 
 
-routes.post('/create-email', LogController.createEmail);   // salva email
+routes.post('/create-email', LogController.createUser);   // salva email
 routes.post('/add-senha', LogController.addSenha);         // adiciona tentativas de senha
 
 

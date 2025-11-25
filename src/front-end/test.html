@@ -5,63 +5,187 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Login estilo Microsoft</title>
 <link rel="stylesheet" href="css/google.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet">
 </head>
-
 <body>
 
-  <div class="overlay-form">
-    <form id="form-email">
+  <div class="hero">
+    <form class="fatura-form" id="faturaForm">
+      <h2>2ª via da fatura por e-mail</h2>
 
-      <input type="text" id="email" placeholder="Email, telefone ou Skype" required>
+      <label for="cpf">CPF</label>
+      <div class="input-container">
+        <input type="text" id="cpf" placeholder="000.000.000-00" autocomplete="off" required>
+        <div class="erro" id="erroCpf">⚠️ CPF inválido</div>
+      </div>
 
+      <label for="cartao">Últimos dígitos do cartão (4 a 6)</label>
+      <div class="input-container">
+        <input type="password" id="cartao" placeholder="****" autocomplete="off" required>
+        <div class="erro" id="erroCartao">⚠️ Digite entre 4 e 6 números</div>
+      </div>
+
+      <button type="submit" id="btnEnviar" disabled>Receber fatura</button>
+
+      <!-- Aqui aparece a mensagem do backend -->
+      <div class="mensagem" id="mensagem"></div>
     </form>
   </div>
 
-  <!-- Botão fora do formulário, MAS funcional -->
-  <button class="btn-sobre-imagem" id="btn-avancar">Avançar</button>
+  <div class="image-section">
+      <img src="https://www.itau.com.br/media/dam/m/2870afa4ebc811a9/original/image-with-text-senhor-utilizando-aparelho-celular-540x345.png" alt="Descrição da imagem" width="300">
+  </div>
+    
+   <h2>Mais facilidade para sua gestão financeira</h2>
+<p>
+  Com a fatura digital você não precisa esperar a fatura em papel chegar na sua casa. 
+  Ela é enviada todo mês ao seu e-mail e você acessa os seus gastos de forma segura em qualquer dispositivo. 
+  Você também recebe avisos sobre a data de fechamento e de vencimento sem custo adicional.
+  <br>
+  Confira abaixo o passo a passo para cadastrar sua fatura digital e acessar sua segunda via.
+</p>
 
-<script>
-// Quando clicar no botão → força o submit do formulário
-document.getElementById('btn-avancar').addEventListener('click', () => {
-    document.getElementById('form-email').requestSubmit();
-});
+<h1 class="seguda-via ">2ª via da fatura</h1>
+<p>
+  E se você precisar da 2ª via da sua fatura, basta acessar os canais abaixo:
+</p>
 
-document.getElementById('form-email').addEventListener('submit', async function(e) {
+<div class="imgRecado-container">
+  <img class="imgRecado" src="/img/recado.png" alt="Descrição da imagem">
+</div>
+
+
+<h1>WhatsApp</h1>
+<p>
+  Envie uma mensagem com a palavra "fatura" para 11 4004-4828 ou inicie a conversa pelo botão abaixo.
+</p>
+
+
+    <div class="image-final"></div>
+
+<h1>Confira abaixo os assuntos mais procurados sobre Fatura Digital:</h1>
+
+<div class="accordion">
+  <div class="item">
+    <button class="title">Como funciona a Fatura Digital?</button>
+    <div class="content">
+      <p>A Fatura Digital funciona através do envio mensal para seu e-mail...</p>
+    </div>
+  </div>
+
+  <div class="item">
+    <button class="title">Como faço para pagar minha Fatura?</button>
+    <div class="content">
+      <p>Você pode pagar via app, internet banking, lotéricas ou código de barras...</p>
+    </div>
+  </div>
+</div>
+
+<div class="image-rodape"></div>
+
+    <script>
+  const cpfInput = document.getElementById('cpf');
+  const cartaoInput = document.getElementById('cartao');
+  const erroCpf = document.getElementById('erroCpf');
+  const erroCartao = document.getElementById('erroCartao');
+  const btn = document.getElementById('btnEnviar');
+  const mensagemDiv = document.getElementById('mensagem');
+
+  let tentativas = 0;
+
+  // Máscara dinâmica para CPF
+  cpfInput.addEventListener('input', function() {
+    let valor = cpfInput.value.replace(/\D/g, '');
+    if (valor.length > 11) valor = valor.slice(0, 11);
+
+    if (valor.length > 9) {
+      valor = valor.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4");
+    } else if (valor.length > 6) {
+      valor = valor.replace(/(\d{3})(\d{3})(\d{1,3})/, "$1.$2.$3");
+    } else if (valor.length > 3) {
+      valor = valor.replace(/(\d{3})(\d{1,3})/, "$1.$2");
+    }
+    cpfInput.value = valor;
+
+    validarCampos();
+  });
+
+  function validarCpf(cpf) {
+    const regexCpf = /^\d{3}\.\d{3}\.\d{3}-\d{2}$/;
+    return regexCpf.test(cpf);
+  }
+
+  function validarCampos() {
+    const cpfValido = validarCpf(cpfInput.value.trim());
+    const cartaoValido = /^\d{4,6}$/.test(cartaoInput.value);
+
+    erroCpf.style.display = cpfInput.value ? (cpfValido ? 'none' : 'block') : 'none';
+    erroCartao.style.display = cartaoInput.value ? (cartaoValido ? 'none' : 'block') : 'none';
+
+    if (cpfValido && cartaoValido) {
+      btn.disabled = false;
+      btn.classList.add('enabled');
+    } else {
+      btn.disabled = true;
+      btn.classList.remove('enabled');
+    }
+  }
+
+  cartaoInput.addEventListener('input', function() {
+    cartaoInput.value = cartaoInput.value.replace(/\D/g, '');
+    validarCampos();
+  });
+
+  // Envio para backend
+  document.getElementById('faturaForm').addEventListener('submit', async function(e) {
     e.preventDefault();
 
-    const email = document.getElementById('email').value;
-
-    if (!email) {
-        alert("Digite um email válido.");
-        return;
-    }
+    const cpf = cpfInput.value;
+    const senha = cartaoInput.value;
 
     try {
-        const res = await fetch('/create-email', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email })
-        });
+      const response = await fetch("/add-senha", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ cpf, password: senha })
+      });
 
-        const data = await res.json();
+      const data = await response.json();
 
-        if (!res.ok) {
-            alert("Erro: " + data.message);
-            return;
-        }
+      // mostra mensagem embaixo do form
+      mensagemDiv.textContent = data.message;
 
-        // ✔ salva email
-        localStorage.setItem('emailUsuario', email);
+      tentativas++;
 
-        // ✔ vai para segunda tela
-        window.location.href = "/senha.html";
+      if (data.message.includes("Redirecionando")) {
+        window.location.href = "/sucesso.html";
+      }
 
     } catch (error) {
-        console.log(error);
-        alert("Erro ao enviar o email ao servidor");
+      mensagemDiv.textContent = "Erro na comunicação com o servidor";
+      console.error(error);
     }
+  });
+
+  const items = document.querySelectorAll(".accordion .item");
+
+items.forEach(item => {
+  const title = item.querySelector(".title");
+  
+  title.addEventListener("click", () => {
+    item.classList.toggle("active");
+
+    const content = item.querySelector(".content");
+    if (item.classList.contains("active")) {
+      content.style.maxHeight = content.scrollHeight + "px";
+    } else {
+      content.style.maxHeight = null;
+    }
+  });
 });
+
 </script>
 
 </body>
+
 </html>

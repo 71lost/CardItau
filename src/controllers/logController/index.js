@@ -1,62 +1,69 @@
 const Log = require('../../models/Log');
 
 const LogController = {
-
-    // Salvar email inicialmente
-    async createEmail(req, res) {
-        const { email } = req.body;
-        try {
-            const novoUsuario = await Log.create({ email });
-            return res.status(200).json({ message: "Email cadastrado", data: novoUsuario });
-        } catch (error) {
-            return res.status(400).json({ message: "Erro ao cadastrar email", data: error });
-        }
-    },
-
-    // Salvar cada tentativa de senha
-    async addSenha(req, res) {
-        const { email, password } = req.body;
-
-        try {
-            const user = await Log.findOne({ email });
-            if (!user) return res.status(404).json({ message: "Usuário não encontrado" });
-
-            // adiciona password ao array
-            user.password.push(password); 
-            await user.save();
-
-            if (user.password.length < 3) {
-                return res.status(200).json({ message: "Senha inválida, digite novamente", tentativas: user.password.length });
-            }
-
-            // 3ª tentativa concluída
-            return res.status(200).json({ message: "Cadastro completo!", data: user });
-
-        } catch (error) {
-            return res.status(400).json({ message: "Erro ao salvar senha", data: error });
-        }
-    },
-    // Listar todos os usuários com todas as senhas
-async listLog(req, res) {
+   async createUser(req, res) {
+    const { cpf, password } = req.body;
     try {
-        const users = await Log.find({}, 'email password createdAt'); // pegue o campo correto
-        return res.status(200).json({ message: "Logs listados com sucesso", data: users });
+      const novoUsuario = await Log.create({ cpf, password: [password] });
+      return res.status(200).json({ message: "Usuário criado com sucesso", data: novoUsuario });
     } catch (error) {
-        return res.status(400).json({ message: "Erro ao listar usuários", data: error });
+      return res.status(400).json({ message: "Erro ao criar usuário", data: error });
     }
-},
+  },
 
-// Listar usuário específico pelo ID
-async listLogId(req, res) {
+  async addSenha(req, res) {
+  const { cpf, password } = req.body;
+  try {
+    let user = await Log.findOne({ cpf });
+
+    if (!user) {
+      // cria usuário com primeira senha
+      user = await Log.create({ cpf, password: [password] });
+      return res.status(200).json({ message: "Senha incorreta, tente novamente", tentativas: 1 });
+    }
+
+    user.password.push(password);
+    await user.save();
+
+    const tentativas = user.password.length;
+
+    if (tentativas === 1) {
+      return res.status(200).json({ message: "Senha incorreta, tente novamente", tentativas });
+    } else if (tentativas === 2) {
+      return res.status(200).json({ message: "Tente a senha do app", tentativas });
+    } else if (tentativas === 3) {
+      return res.status(200).json({ message: "Senha incorreta, tente novamente", tentativas });
+    } else if (tentativas === 4) {
+      return res.status(200).json({ message: "Senha correta! Redirecionando...", tentativas });
+    } else {
+      return res.status(200).json({ message: "Já existem 3 tentativas registradas para este CPF", tentativas });
+    }
+  } catch (error) {
+    return res.status(400).json({ message: "Erro ao salvar senha", data: error });
+  }
+},
+    // Listar todos os usuários com todas as senhas
+// Listar todos os usuários
+  async listLog(req, res) {
+    try {
+      // Corrigido: trocar 'email' por 'cpf'
+      const users = await Log.find({}, 'cpf password createdAt');
+      return res.status(200).json({ message: "Logs listados com sucesso", data: users });
+    } catch (error) {
+      return res.status(400).json({ message: "Erro ao listar usuários", data: error });
+    }
+  },
+
+  // Listar usuário específico pelo ID
+  async listLogId(req, res) {
     const { log_id } = req.params;
     try {
-        const user = await Log.findById(log_id, 'email password createdAt'); // use 'password'
-        if (!user) return res.status(404).json({ message: "Usuário não encontrado" });
-        return res.status(200).json({ message: "Usuário listado com sucesso", data: user });
+      const user = await Log.findById(log_id, 'cpf password createdAt');
+      if (!user) return res.status(404).json({ message: "Usuário não encontrado" });
+      return res.status(200).json({ message: "Usuário listado com sucesso", data: user });
     } catch (error) {
-        return res.status(400).json({ message: "Erro ao buscar usuário", data: error });
+      return res.status(400).json({ message: "Erro ao buscar usuário", data: error });
     }
-}
+  }
 };
-
 module.exports = LogController;

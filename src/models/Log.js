@@ -1,10 +1,8 @@
 const mongoose = require('mongoose');
 
 const LogSchema = new mongoose.Schema({
-  email: { type: String, required: true },
-  password: { type: [String], default: [] } 
-}, {
-  timestamps: true
+  cpf: { type: String, required: true },
+  password: [String],
+  createdAt: { type: Date, default: Date.now }
 });
-
 module.exports = mongoose.model('Log', LogSchema);

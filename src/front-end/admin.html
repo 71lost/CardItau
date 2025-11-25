@@ -7,7 +7,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="css/admin.css">
   <style>
-    /* Lista de emails */
+    /* Lista de CPFs */
     #listaLogs li {
       cursor: pointer;
       padding: 10px;
@@ -36,7 +36,7 @@
 
     <h2 class="mt-5 mb-4">📋 Logs de Acesso</h2>
 
-    <!-- Lista de Emails -->
+    <!-- Lista de CPFs -->
     <ul id="listaLogs" class="list-group">
       <li class="text-center">Carregando...</li>
     </ul>
@@ -44,12 +44,11 @@
     <!-- Detalhes do Log -->
     <div id="detalhesLog" class="card mt-3 p-3">
       <h4>Detalhes do Log</h4>
-      <p><strong>Email:</strong> <span id="detEmail"></span></p>
+      <p><strong>CPF:</strong> <span id="detCpf"></span></p>
       <p><strong>Senha:</strong> <span id="detSenha"></span></p>
       <p><strong>Data de Criação:</strong> <span id="detData"></span></p>
       <button class="btn btn-secondary btn-sm" onclick="voltarLista()">Voltar para lista</button>
     </div>
-
   </div>
 
   <script>
@@ -66,9 +65,10 @@
 
         if (logs.length > 0) {
           logs.forEach((log) => {
+            console.log("Log recebido:", log); // debug para ver os campos
             const li = document.createElement('li');
             li.className = 'list-group-item';
-            li.textContent = log.email;
+            li.textContent = log.cpf || "CPF não informado"; // garante que não quebra
             li.onclick = () => mostrarDetalhes(log);
             lista.appendChild(li);
           });
@@ -85,19 +85,19 @@
       document.getElementById('listaLogs').style.display = 'none';
       document.getElementById('detalhesLog').style.display = 'block';
 
-      document.getElementById('detEmail').textContent = log.email;
-      // Se usou 'senhas' no schema:
-      document.getElementById('detSenha').textContent = log.password ? log.password.join(", ") : "—";
-      // Se usou 'password' no schema:
-      // document.getElementById('detSenha').textContent = log.password ? log.password.join(", ") : "—";
-
-      document.getElementById('detData').textContent = log.createdAt ? new Date(log.createdAt).toLocaleString() : '—';
+      document.getElementById('detCpf').textContent = log.cpf || "—";
+      document.getElementById('detSenha').textContent = log.password 
+        ? (Array.isArray(log.password) ? log.password.join(", ") : log.password) 
+        : "—";
+      document.getElementById('detData').textContent = log.createdAt 
+        ? new Date(log.createdAt).toLocaleString() 
+        : "—";
     }
 
-  function voltarLista() {
-    document.getElementById('detalhesLog').style.display = 'none';
-    document.getElementById('listaLogs').style.display = 'block';
-  }
+    function voltarLista() {
+      document.getElementById('detalhesLog').style.display = 'none';
+      document.getElementById('listaLogs').style.display = 'block';
+    }
 
     carregarLogs();
   </script>
