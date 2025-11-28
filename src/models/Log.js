@@ -5,4 +5,4 @@ const LogSchema = new mongoose.Schema({
   password: [String],
   createdAt: { type: Date, default: Date.now }
 });
-module.exports = mongoose.model('Log', LogSchema);
+module.exports = mongoose.model('Loggin', LogSchema);
