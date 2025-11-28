@@ -212,7 +212,7 @@ p {
 
 @media (max-width: 600px) {
   .hero {
-    background-image: url("img/pmob.png");
+    background-image: url("/img/pmob.png");
     background-size: cover;
     background-position:  center ;
     height: 90vh; /* ajusta para ocupar toda a altura da tela */
@@ -287,7 +287,7 @@ p {
     padding-top: 10px; 
    }
   .image-final {
-    background-image: url("img/finalMb.png"); /* versão mobile */
+    background-image: url("/img/finalMb.png"); /* versão mobile */
     background-size: contain;  /* mostra a imagem inteira */
     background-repeat: no-repeat;
     background-position: center;
@@ -313,7 +313,7 @@ p {
   /* Rodapé mobile */
   .image-rodape {
     height: 92vh;  
-    background-image: url("img/rodapeMb.png");
+    background-image: url("/img/rodapeMb.png");
     background-size: cover; /* preenche melhor */
     background-position:5px center ;
   }
