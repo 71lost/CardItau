@@ -12,6 +12,7 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'src', 'front-end')));
 app.use(routes);
+const fs = require('fs');
 
 
  const connectDB =  async () => {
@@ -24,6 +25,15 @@ app.use(routes);
 };
 
 connectDB();
+
+
+// adicionar temporariamente
+app.get('/_list-img', (req, res) => {
+  fs.readdir(path.join(__dirname, 'src', 'front-end', 'img'), (err, files) => {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json({ files });
+  });
+});
 
 app.listen(process.env.PORT, ()=> {
     console.log('servidor rodando na porta', process.env.PORT);
