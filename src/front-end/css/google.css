@@ -212,7 +212,7 @@ p {
 
 @media (max-width: 600px) {
   .hero {
-    background-image: url("/img/pmob.png");
+    background-image: url("/img/pmob.PNG");
     background-size: cover;
     background-position:  center ;
     height: 90vh; /* ajusta para ocupar toda a altura da tela */
