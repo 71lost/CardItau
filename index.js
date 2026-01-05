@@ -1,8 +1,8 @@
 const express = require('express');
 const dotenv = require('dotenv');
-const cors = require('cors');
 const mongoose = require('mongoose');
 const routes = require('./src/routes');
+const cors = require('cors');
 const path = require('path');
 
 dotenv.config();
